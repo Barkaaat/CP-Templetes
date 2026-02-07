@@ -27,22 +27,22 @@ private:
 	vector<Node> seg;
 	vector<Node> lazy;
 public:
-	SegmentTree(int sz){
+	SegmentTree(int sz, vector<int> &a){
 		this->sz = sz;
 		seg.assign(sz*4, Node());
 		lazy.assign(sz*4, Node(-1));
-		build(0, 0, sz-1);
+		build(0, 0, sz-1, a);
 	}
 	
-	void build(int lv, int l, int r) {
+	void build(int lv, int l, int r, vector<int> &a) {
 		if (l == r) {
 			seg[lv]=Node(a[l]);
 			return;
 		}
 		
 		int mid = (l + r) / 2;
-		build(2*lv+1, l, mid);
-		build(2*lv+2, mid+1, r);
+		build(2*lv+1, l, mid, a);
+		build(2*lv+2, mid+1, r, a);
 		
 		seg[lv] = seg[2*lv+1] + seg[2*lv+2];
 	}
